@@ -49,13 +49,47 @@ export class Cat {
     const screenPos = this.toScreen(this.gridPos)
     this.view = scene.add.container(screenPos.x, screenPos.y)
 
-    const shadow = scene.add.ellipse(0, -4, 28, 10, 0x000000, 0.2)
-    this.body = scene.add.ellipse(0, -20, 28, 22, 0xf5ba63, 1)
-    const head = scene.add.circle(0, -35, 10, 0xf5ba63, 1)
-    const earLeft = scene.add.triangle(-6, -44, 0, 8, 4, 0, 8, 8, 0xe89e44, 1)
-    const earRight = scene.add.triangle(6, -44, 0, 8, 4, 0, 8, 8, 0xe89e44, 1)
-    const eyeLeft = scene.add.circle(-4, -35, 1.4, 0x2e2e2e, 1)
-    const eyeRight = scene.add.circle(4, -35, 1.4, 0x2e2e2e, 1)
+    // 橘猫配色
+    const furMain = 0xf4a460    // 橘色主体
+    const furDark = 0xd2691e    // 深橘条纹
+    const furLight = 0xffe4b5  // 浅色腹部
+    const earInner = 0xffb6c1   // 耳朵内粉
+
+    const shadow = scene.add.ellipse(0, -4, 32, 12, 0x000000, 0.25)
+    // 身体 - 椭圆形
+    this.body = scene.add.ellipse(0, -22, 32, 26, furMain, 1)
+    // 腹部浅色区域
+    const belly = scene.add.ellipse(0, -18, 18, 14, furLight, 0.7)
+    // 头部
+    const head = scene.add.circle(0, -40, 14, furMain, 1)
+    // 眼睛
+    const eyeLeft = scene.add.ellipse(-5, -42, 4, 5, 0xffffff, 1)
+    const eyeRight = scene.add.ellipse(5, -42, 4, 5, 0xffffff, 1)
+    const pupilLeft = scene.add.circle(-5, -42, 2, 0x2e2e2e, 1)
+    const pupilRight = scene.add.circle(5, -42, 2, 0x2e2e2e, 1)
+    // 眼睛高光
+    const highlightLeft = scene.add.circle(-4, -43, 1, 0xffffff, 0.8)
+    const highlightRight = scene.add.circle(6, -43, 1, 0xffffff, 0.8)
+    // 鼻子
+    const nose = scene.add.triangle(0, -37, 0, 3, -2, 0, 2, 0, 0xff9999, 1)
+    // 嘴巴
+    const mouthLeft = scene.add.arc(-2, -35, 3, 0, Math.PI, false, 0x2e2e2e, 1)
+    const mouthRight = scene.add.arc(2, -35, 3, Math.PI, 0, false, 0x2e2e2e, 1)
+    // 耳朵
+    const earLeft = scene.add.triangle(-10, -50, 0, 14, 6, 0, 10, 14, furDark, 1)
+    const earRight = scene.add.triangle(10, -50, 0, 14, 6, 0, 10, 14, furDark, 1)
+    const earInnerLeft = scene.add.triangle(-10, -48, 0, 8, 3, 0, 6, 8, earInner, 0.8)
+    const earInnerRight = scene.add.triangle(10, -48, 0, 8, 3, 0, 6, 8, earInner, 0.8)
+    // 腮红
+    const blushLeft = scene.add.ellipse(-9, -38, 5, 3, 0xffb6c1, 0.5)
+    const blushRight = scene.add.ellipse(9, -38, 5, 3, 0xffb6c1, 0.5)
+    // 胡须
+    const whiskerL1 = scene.add.line(0, 0, -8, -36, -18, -38, 0x2e2e2e, 0.5)
+    const whiskerL2 = scene.add.line(0, 0, -8, -35, -18, -34, 0x2e2e2e, 0.5)
+    const whiskerL3 = scene.add.line(0, 0, -8, -34, -18, -30, 0x2e2e2e, 0.5)
+    const whiskerR1 = scene.add.line(0, 0, 8, -36, 18, -38, 0x2e2e2e, 0.5)
+    const whiskerR2 = scene.add.line(0, 0, 8, -35, 18, -34, 0x2e2e2e, 0.5)
+    const whiskerR3 = scene.add.line(0, 0, 8, -34, 18, -30, 0x2e2e2e, 0.5)
     this.stateLight = scene.add.rectangle(0, -56, 18, 4, 0x8ce99a, 1)
     this.happyText = scene.add.text(0, -72, '❤', {
       fontFamily: 'monospace',
@@ -67,11 +101,29 @@ export class Cat {
     this.view.add([
       shadow,
       this.body,
-      head,
+      belly,
       earLeft,
       earRight,
+      earInnerLeft,
+      earInnerRight,
+      head,
       eyeLeft,
+      pupilLeft,
+      highlightLeft,
       eyeRight,
+      pupilRight,
+      highlightRight,
+      nose,
+      mouthLeft,
+      mouthRight,
+      blushLeft,
+      blushRight,
+      whiskerL1,
+      whiskerL2,
+      whiskerL3,
+      whiskerR1,
+      whiskerR2,
+      whiskerR3,
       this.stateLight,
       this.happyText
     ])
